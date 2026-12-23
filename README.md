@@ -24,7 +24,7 @@ npx skills add farfarfun-skill/engineering --skill '*'
 npx skills add farfarfun-skill/engineering --skill app-architecture
 ```
 
-服务发布、Bash、子模块编排与 Python 规范通过相对链接共享文档。需要离线查阅这些规范时，建议整组安装。已有安装请更新仓库来源，避免从归档仓库加载同名旧版本。
+服务发布、Bash、子模块编排与 Python 规范通过相对链接共享文档。需要离线查阅这些规范时，建议整组安装。旧仓库已删除，已有安装请将来源更新为 `farfarfun-skill/engineering`。
 
 也可以将仓库中的各个目录链接至 Codex。
 
