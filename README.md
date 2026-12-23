@@ -2,13 +2,13 @@
 
 [组织 Skill 导航](https://github.com/farfarfun-skill/.github/blob/master/docs/skill-router.md) · [项目说明](docs/project/project-overview.md)
 
-本仓库统一维护应用架构、语言开发和服务工程规范。原 service-governance 已更名为 engineering，lang-spec-hub 和 rust-app-architecture 的 Skill 名称保持不变。
+本仓库统一维护应用架构、语言开发和服务工程规范。原 service-governance 已更名为 engineering，原 `rust-app-architecture` 已更名为 `app-architecture`，请使用新名称安装。
 
 ## Skills
 
 | Skill | 能力 |
 | --- | --- |
-| [`rust-app-architecture`](skills/rust-app-architecture/SKILL.md) | 设计多端应用，默认使用 Flutter 前端、Rust API 和 Rust 领域引擎 |
+| [`app-architecture`](skills/app-architecture/SKILL.md) | 所有应用遵守前端、业务 API、业务无关核心三层边界，支持多核心与核心内部分层 |
 | [`service-release-governance`](skills/service-release-governance/SKILL.md) | 约束服务通过正式包发布、仓库安装和生产启动 |
 | [`bash-service-guide`](skills/bash-service-guide/SKILL.md) | 统一 Bash 服务生命周期脚本及开发、生产运行边界 |
 | [`submodule-workspace-governance`](skills/submodule-workspace-governance/SKILL.md) | 搭建和审计以 `apps/` 下 Git 子模块聚合多个独立仓库应用的 `<product>-dev` 编排仓库 |
@@ -21,7 +21,7 @@
 
 ```bash
 npx skills add farfarfun-skill/engineering --skill '*'
-npx skills add farfarfun-skill/engineering --skill rust-app-architecture
+npx skills add farfarfun-skill/engineering --skill app-architecture
 ```
 
 服务发布、Bash、子模块编排与 Python 规范通过相对链接共享文档。需要离线查阅这些规范时，建议整组安装。已有安装请更新仓库来源，避免从归档仓库加载同名旧版本。
@@ -45,7 +45,7 @@ done
 在 Codex 中直接说明要使用的 Skill：
 
 ```text
-Use $rust-app-architecture to design a Flutter app with a Rust API and engine.
+Use $app-architecture to review application boundaries and multiple reusable cores.
 Use $service-release-governance to review how this service is packaged, installed, and started in production.
 Use $bash-service-guide to design or audit scripts/setup.sh and per-service lifecycle scripts.
 Use $submodule-workspace-governance to scaffold or audit this <product>-dev repository's apps/ submodules and scripts/ layout.

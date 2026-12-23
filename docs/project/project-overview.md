@@ -27,7 +27,7 @@
 
 ### 范围内
 
-- Flutter 多端应用、Rust API 与领域引擎的分层和部署。
+- 应用三层边界、多核心组合与核心内部分层，默认采用 Flutter 前端、Rust API 和 Rust 核心。
 - Python 和 Java 开发与审查规范。
 - npm / Python 服务的构建、安装、生产启动规范。
 - `scripts/setup.sh` 及各服务生命周期脚本的设计、审计、重构。
