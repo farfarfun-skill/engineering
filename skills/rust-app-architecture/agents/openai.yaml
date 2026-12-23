@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust 多端应用架构"
+  short_description: "规划 Flutter 多端前端、Rust 应用服务与领域引擎的分层和部署"
+  default_prompt: "用 $rust-app-architecture 分析这个应用，给出多端拆分、状态归属、接口契约和首条可验证的调用链。"

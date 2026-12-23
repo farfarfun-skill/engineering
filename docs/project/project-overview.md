@@ -4,10 +4,10 @@
 
 ## 基本信息
 
-- 项目名称：FarFarFun Service Governance
-- 项目简介：面向 Codex 的服务工程规范 Skill 集合
+- 项目名称：FarFarFun Engineering
+- 项目简介：面向 Codex 的应用架构、语言开发与服务工程 Skill 集合
 - 项目负责人：FarFarFun
-- 代码仓库：https://github.com/farfarfun-skill/service-governance
+- 代码仓库：https://github.com/farfarfun-skill/engineering
 
 ## 应用清单
 
@@ -27,6 +27,8 @@
 
 ### 范围内
 
+- Flutter 多端应用、Rust API 与领域引擎的分层和部署。
+- Python 和 Java 开发与审查规范。
 - npm / Python 服务的构建、安装、生产启动规范。
 - `scripts/setup.sh` 及各服务生命周期脚本的设计、审计、重构。
 - `<product>-dev` 编排仓库的 `apps/` 子模块与 `scripts/` 布局。
@@ -40,7 +42,7 @@
 ## 重要约定
 
 - `skills/` 是本仓库的核心交付区域，每个直接子目录对应一个独立 Skill。
-- 三个 skill 均为纯文档型（无 `scripts/`/`tests/`），互相之间用仓库内相对链接引用。
+- 六个 Skill 均为纯文档型（无 `scripts/`/`tests/`），互相之间用仓库内相对链接引用。
 - 所有变更必须通过 Markdown 链接检查和 Skill 元数据校验。
 
 ## 技术与运行环境

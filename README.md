@@ -1,36 +1,40 @@
-# FarFarFun Service Governance
+# FarFarFun Engineering
 
-面向 Codex 的服务工程规范 Skill 集合：发布治理、Bash 生命周期脚本、多仓库子模块编排。
+[组织 Skill 导航](https://github.com/farfarfun-skill/.github/blob/master/docs/skill-router.md) · [项目说明](docs/project/project-overview.md)
 
-> 跨仓库（含 `lang-spec-hub` 等）的完整 Skill 路由一览见 [`skill-router`](https://github.com/farfarfun-skill/skill-router)。
+本仓库统一维护应用架构、语言开发和服务工程规范。原 service-governance 已更名为 engineering，lang-spec-hub 和 rust-app-architecture 的 Skill 名称保持不变。
 
 ## Skills
 
 | Skill | 能力 |
 | --- | --- |
+| [`rust-app-architecture`](skills/rust-app-architecture/SKILL.md) | 设计多端应用，默认使用 Flutter 前端、Rust API 和 Rust 领域引擎 |
 | [`service-release-governance`](skills/service-release-governance/SKILL.md) | 约束服务通过正式包发布、仓库安装和生产启动 |
 | [`bash-service-guide`](skills/bash-service-guide/SKILL.md) | 统一 Bash 服务生命周期脚本及开发、生产运行边界 |
 | [`submodule-workspace-governance`](skills/submodule-workspace-governance/SKILL.md) | 搭建和审计以 `apps/` 下 Git 子模块聚合多个独立仓库应用的 `<product>-dev` 编排仓库 |
 | [`python-development-standards`](skills/python-development-standards/SKILL.md) | Python 代码、测试、项目配置及 farfarfun 工具复用规范 |
 | [`java-development-standards`](skills/java-development-standards/SKILL.md) | Java 代码、测试、Maven/Gradle 项目的实现和审查 |
 
-前三个 skill 互相引用最密集（`submodule-workspace-governance` 依赖前两者定义 app 仓库应满足的发布和启动规范），放在同一仓库内可以保持相对链接不失效。`python-development-standards`/`java-development-standards` 从 [`lang-spec-hub`](https://gitee.com/farfarfun-skills/farfarfun-skill--lang-spec-hub) 同步而来，供本仓库内需要具体语言编码规范的场景使用。
-
-## Requirements
-
-- Codex
-- Git
-- Bash
-
 ## Install
 
+安装全部工程规范，或按名称安装架构规范。
+
 ```bash
-git clone https://github.com/farfarfun-skill/service-governance.git
-cd service-governance
+npx skills add farfarfun-skill/engineering --skill '*'
+npx skills add farfarfun-skill/engineering --skill rust-app-architecture
+```
+
+服务发布、Bash、子模块编排与 Python 规范通过相对链接共享文档。需要离线查阅这些规范时，建议整组安装。已有安装请更新仓库来源，避免从归档仓库加载同名旧版本。
+
+也可以将仓库中的各个目录链接至 Codex。
+
+```bash
+git clone https://github.com/farfarfun-skill/engineering.git
+cd engineering
 
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
 for skill in skills/*; do
-  ln -s "$(pwd)/$skill" "${CODEX_HOME:-$HOME/.codex}/skills/$(basename "$skill")"
+  ln -sn "$(pwd)/$skill" "${CODEX_HOME:-$HOME/.codex}/skills/$(basename "$skill")"
 done
 ```
 
@@ -41,17 +45,10 @@ done
 在 Codex 中直接说明要使用的 Skill：
 
 ```text
+Use $rust-app-architecture to design a Flutter app with a Rust API and engine.
 Use $service-release-governance to review how this service is packaged, installed, and started in production.
 Use $bash-service-guide to design or audit scripts/setup.sh and per-service lifecycle scripts.
 Use $submodule-workspace-governance to scaffold or audit this <product>-dev repository's apps/ submodules and scripts/ layout.
 Use $python-development-standards to implement or review this Python change.
 Use $java-development-standards to implement or review this Java change.
 ```
-
-完整项目背景见 [`docs/project/project-overview.md`](docs/project/project-overview.md)。
-
-## 关于组织
-
-本仓库属于 [farfarfun-skill](https://github.com/farfarfun-skill) —— [farfarfun](https://github.com/farfarfun) 旗下的 AI Agent Skill 产品线子组织，也是全部自研 Skill 的源头。组织内各仓库分别聚焦一个治理域，把原本依赖人工评审的规范，转化为 Agent 可直接调用的确定性检查器与工作流；issue、PR 与规范变更均在此处提交。
-
-本仓库在其中负责服务工程规范：发布治理、Bash 生命周期脚本与多仓库子模块编排（其中的语言规范副本同步自 [`lang-spec-hub`](https://github.com/farfarfun-skill/lang-spec-hub)）。要确认某个任务该用哪个 Skill，先查 [`skill-router`](https://github.com/farfarfun-skill/skill-router)；需要批量安装或通过 Gitee 访问，请前往镜像组织 [farfarfun-skills](https://github.com/farfarfun-skills)。

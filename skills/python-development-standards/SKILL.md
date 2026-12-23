@@ -9,10 +9,10 @@ Produce Python changes that fit the repository, remain easy to review, and prese
 
 ## Establish the Project Contract
 
-1. Read `pyproject.toml`, `uv.lock`, CI configuration, and nearby modules and tests before editing.
+1. Read `pyproject.toml`, available lock files, CI configuration, and nearby modules and tests before editing.
 2. Follow the repository's supported Python version, formatter, linter, type checker, test runner, architecture, and naming conventions.
 3. When a project configures none of these, default to `uv` for dependency and environment management, `hatchling` as the build backend, `ruff` for formatting and linting, `mypy` for type checking, and `pytest` for tests.
-4. Manage dependencies and virtual environments with `uv` (`uv add`, `uv sync`, `uv run`, `uv lock`). Do not introduce `pip install`, `venv`, `poetry`, `pipenv`, or `pdm` workflows into a project that already standardizes on `uv`.
+4. Manage dependencies and virtual environments with `uv` (`uv add`, `uv sync`, `uv run`, `uv lock`). Keep `uv.lock` local and ignore it in Git. Do not introduce `pip install`, `venv`, `poetry`, `pipenv`, or `pdm` workflows into a project that already standardizes on `uv`.
 5. Run the project's configured pre-commit hooks (for example `uv run pre-commit run --files <paths>`) before handoff when `.pre-commit-config.yaml` exists.
 6. Treat existing project rules as authoritative unless they are unsafe, broken, or conflict with the requested behavior. Explain any necessary exception.
 7. Reuse installed dependencies and local helpers. Add a dependency only when the standard library and existing packages cannot solve the problem cleanly.

@@ -11,6 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         skill:
+          - skills/rust-app-architecture
+          - skills/python-development-standards
+          - skills/java-development-standards
           - skills/service-release-governance
           - skills/bash-service-guide
           - skills/submodule-workspace-governance
